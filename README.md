@@ -64,12 +64,27 @@ await authPage.getByLabel('Code').fill(code);
 The inbox endpoints are expected under `/__test__/inbox/<inbox>` and are only
 enabled on test environments.
 
+### Authenticator-app codes
+
+Accounts enrolled in TOTP instead of email get a code from the seed secret:
+
+```ts
+import { generateTotp } from 'playwright-auth-fixture/mfa/totp';
+
+await authPage.getByLabel('Code').fill(generateTotp(process.env.TOTP_SECRET!));
+```
+
+`verifyTotp(secret, code, options, window, at)` is available for asserting
+server-side validation; `window` counts 30 second steps either side, and
+`at` is an epoch-ms override so tests need no clock mocking.
+
 ## Layout
 
 ```
 src/session.ts   storage-state seeding and on-disk cache
 src/fixture.ts   Playwright fixtures: account, storageState, authPage, login
 src/otp.ts       polling client for one-time codes
+src/mfa/totp.ts  RFC 6238 code generation and windowed verification
 ```
 
 ## Coverage policy
