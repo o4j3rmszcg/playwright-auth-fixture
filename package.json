@@ -1,0 +1,36 @@
+{
+  "name": "playwright-auth-fixture",
+  "version": "0.3.0",
+  "description": "Deterministic Playwright auth: seeded storage state plus one-time-code capture.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/fixture.js",
+  "types": "dist/fixture.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/fixture.d.ts",
+      "default": "./dist/fixture.js"
+    },
+    "./otp": {
+      "types": "./dist/otp.d.ts",
+      "default": "./dist/otp.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "playwright test"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
