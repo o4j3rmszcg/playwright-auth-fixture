@@ -17,6 +17,10 @@
     "./otp": {
       "types": "./dist/otp.d.ts",
       "default": "./dist/otp.js"
+    },
+    "./mfa/totp": {
+      "types": "./dist/mfa/totp.d.ts",
+      "default": "./dist/mfa/totp.js"
     }
   },
   "scripts": {
